@@ -1,0 +1,31 @@
+<%- include("../partials/header") %>
+
+<section class="cart-container">
+    <% cartItems.forEach(item =>{ %>
+        <div class="cart-item">
+            <img src="<%= item.image %>" alt="<%= item.name %>" class="cart-image">
+            <h3 class="cart-title"><%= item.name %></h3>
+            <p class="cart-price"><%= item.price %></p>
+            <div class="quantity-box">
+                <form action="/cart/remove/<%= item.id %>" method="POST">
+                    <button type="submit" class="incr-decr-btn">-</button>
+                </form>
+                <span>
+                    <%= item.quantity %>
+                </span>
+                <form action="/cart/add/<%= item.product_id %>" method="POST">
+                    <button type="submit" class="incr-decr-btn">+</button>
+                </form>
+                <p>
+                    Total:₹<%= item.total %>
+                </p>
+                
+            </div>
+        </div>
+        <%})%>
+        <h2>
+            Grand Total: ₹<%= grandTotal %>
+        </h2>
+</section>
+
+<%- include("../partials/footer") %>

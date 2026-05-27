@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products</title>
+</head>
+<body>   
+<%- include("../partials/header") %>
+<div class="product-grid">
+    <% products.forEach(product => { %>
+            
+            <a href="/products/product/<%= product.id %>" class="product-card" >
+                <img src="#" alt="Description of the image">
+                <h2 class="product-name"><%= product.name %></h2>
+                <p class="product-price">Price: ₹<%= product.price %></p>
+                <p class="product-desc"> <%= product.description %></p>
+           </a>    
+    <% }) %>
+</div>
+<%- include("../partials/footer") %>
+</body>
+</html>

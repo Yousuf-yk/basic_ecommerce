@@ -1,0 +1,15 @@
+<%- include("../partials/header") %>
+
+<div class="single-product-card">
+    <img src="" alt="Description of the image">
+    <h2> <%= product.name %> </h2>
+    <p> <%= product.description %> </p>
+    <p class="single-product-card-price"> <%= product.price %> </p>
+    <form action="/cart/add/<%= product.id %>" method="post">
+        <button type="submit">
+            add to cart
+        </button>
+    </form>
+</div>
+
+<%- include("../partials/footer") %>
